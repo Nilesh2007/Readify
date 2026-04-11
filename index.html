@@ -3,9 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Readify</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Welcome to Bookish..!</h1>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">📚</span> Readify
+        </div>
+        <div class="search-nav">
+            <select id="search-type">
+                <option value="title">Book Title</option>
+                <option value="author">Author Name</option>
+            </select>
+            <input type="text" id="search-input" placeholder="Search for books...">
+            <button id="search-btn">Search</button>
+        </div>
+        <button id="toggle">🌙 Dark Mode</button>
+    </nav>
+
+    <main>
+        <div class="text">
+            <h1>Discover your next great read</h1>
+            <p>Explore thousands of free books, categorized perfectly for you.</p>
+        </div>
+
+        <section class="controls">
+            <div class="filters">
+                <select id="category-select">
+                    <option value="programming">Category: Programming</option>
+                    <option value="fiction">Category: Fiction</option>
+                    <option value="science">Category: Science</option>
+                    <option value="history">Category: History</option>
+                    <option value="fantasy">Category: Fantasy</option>
+                </select>
+
+                <select id="filter-year">
+                    <option value="all">Any Year</option>
+                    <option value="2000-2026">2000 - 2026</option>
+                    <option value="1950-1999">1950 - 1999</option>
+                    <option value="older">Before 1950</option>
+                </select>
+
+                <select id="sort-select">
+                    <option value="none">Sort By</option>
+                    <option value="a-z">Title (A-Z)</option>
+                    <option value="z-a">Title (Z-A)</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Fetching books...</p>
+        </div>
+        
+        <section id="books-lib" class="books-grid"></section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
